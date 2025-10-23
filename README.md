@@ -3,7 +3,7 @@
 An interactive web app for designing and visualizing **Turk’s Head knots**.  
 Built in modern JavaScript (ES6) with a clean UI, color palette modes, and responsive layout.  
 
-👉 [Demo on francois-lafortune.art](https://francois-lafortune.art) *(replace with your actual link once deployed)*
+
 
 ---
 
