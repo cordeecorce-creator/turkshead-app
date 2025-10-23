@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turks Heads</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<div class="controls-panel">
+    <!-- Language Switcher -->
+<div class="lang-switcher">
+    <select id="lang">
+        <option value="en">🇨🇦 En</option>
+        <option value="fr">🇨🇦 Fr</option>
+    </select>
+</div>
+    <div class="controls-grid">
+        <div class="control-group">
+        <div class="control-item"><label data-i18n="parts">Parts</label><input type="number" id="parts"/></div>
+        <div class="control-item"><label data-i18n="bights">Bights</label><input type="number" id="bights"/></div>
+        <div class="control-item"><label data-i18n="coding">Coding</label><input type="text" id="coding"/></div>
+    </div>
+     <div class="control-group">
+        <div class="control-item"><label data-i18n="width">Width</label><input type="number" id="width"/></div>
+        <div class="control-item"><label data-i18n="height">Height</label><input type="number" id="height"/></div>
+        <div class="control-item"><label data-i18n="strand_width">Strand Width</label><input type="number" id="strand_width"/></div>
+    </div>
+         <div class="control-group">
+
+        <div class="control-item">
+            <label data-i18n="orientation">Orientation</label>
+            <select id="orient">
+                <option value="vertical" data-i18n="top_bottom">Top/Bottom</option>
+                <option value="horizontal" data-i18n="left_right">Left/Right</option>
+            </select>
+        </div>
+        <div class="control-item"><label data-i18n="over_color">Over Color</label><input type="color" id="over_color"/></div>
+        <div class="control-item"><label data-i18n="under_color">Under Color</label><input type="color" id="under_color"/></div>
+        <div class="control-item"><label data-i18n="bight_color">Bight Color</label><input type="color" id="miter_color"/></div>
+            </div>
+
+
+                 <div class="hc-colors-section">
+  
+
+    <div class="hc-color-controls control-group">
+        <div class="control-item">
+        <label>Steps Start </label><input type="color" id="hc_start_color" value="#ff0000">
+        </div>
+        <div class="control-item">
+        
+        <label>Steps End</label> <input type="color" id="hc_end_color" value="#0000ff">
+        
+    </div>
+    <canvas id="palette_preview" width="150" height="20"></canvas>
+                <div class="control-item">
+
+        <label>Palette Logic
+      
+
+        </label>
+         <select id="hc_palette_mode">
+     <option value="none">None</option>
+    <option value="gradient">Gradient</option>
+    <option value="alternating">Alternating</option>
+    <option value="step">Step</option>
+    <option value="distinct">Distinct</option>
+    <option value="rainbow">Rainbow</option>
+    <option value="warm">Warm</option>
+    <option value="cool">Cool</option>
+    <option value="random">Random</option>
+    <option value="triadic">Triadic</option>
+    <option value="mono">Monochrome</option>
+  </select>
+        </div>
+        
+    </div>
+    </div>
+  <div class="final-actions control-group">
+        <div class="checkbox-item control-item"><input type="checkbox" id="sobre"/><label for="sobre" data-i18n="sobre">Sobre</label></div>
+        <div class="checkbox-item control-item"><input type="checkbox" id="swap_bight_order"/><label for="swap_bight_order" data-i18n="swap_order">Swap Order</label></div>
+        <button id="generate" data-i18n="generate">Generate</button>
+    </div>
+    </div>
+
+  
+    <div id="error"></div>
+    <!-- <div class="hc-colors-section">
+        <div class="hc-colors-header">
+            <strong data-i18n="half_cycle_colors">Half Cycle Colors</strong>
+            <a id="toggle_show_colors" data-i18n="show">show</a>
+            <a id="clear_colors" data-i18n="clear">clear</a>
+        </div>
+        <div class="hc-colors-grid hidden" id="half_cycle_color_panel"></div>
+    </div> -->
+   
+</div>
+
+<div class="main-layout">
+    <div class="canvas-area">
+        <div class="canvas-info">
+            <div class="info-group"><label data-i18n="half_cycle">Half Cycle</label>
+                <div class="nav-group">
+                    <span class="nav-btn" id="prev">◄</span>
+                    <input type="number" id="half_cycle"/>
+                    <span class="nav-btn" id="next">►</span>
+                </div>
+            </div>
+            <div class="info-group"><label data-i18n="from">From</label><div class="info-value" id="from_pin"></div></div>
+            <div class="info-group"><label data-i18n="to">To</label><div class="info-value" id="to_pin"></div></div>
+            <div class="info-group"><label data-i18n="run_list">Run List</label><div class="info-value" id="run_list"></div></div>
+        </div>
+        <canvas id="knot_diagram"></canvas>
+    </div>
+    <div class="steps-sidebar">
+        <h3 data-i18n="half_cycle_steps">Half Cycle Steps</h3>
+        <div id="half_cycles"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script src="select.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>

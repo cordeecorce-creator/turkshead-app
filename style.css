@@ -1,0 +1,345 @@
+html,body{
+    margin:0;
+    padding:0;
+    font-family:monospace;
+    font-size:11px;
+     background: #1e1e1e;
+        color: #eee;
+    font-family: "JetBrains Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+body{
+    display: flex ;
+    flex-direction: column;
+    align-items: center;
+}
+label{
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    padding-right:0.25rem;
+    width:6rem;
+    max-width:6rem;
+    display: inline-block;
+    text-overflow: ellipsis;
+    overflow:hidden;
+}
+input{
+    font-family: inherit;
+    background: rgba(0,0,0,0.2);
+
+        color: #05fa9c;
+    }
+    select{
+            font-family: inherit;
+
+    background: rgba(0,0,0,0.2);
+        color: #05fa9c;
+        text-transform: uppercase;
+    }
+    /* select option{
+        background: #1e1e1e;
+        color: #e0e0e0;
+    }
+    select option:hover{
+        background: #05fa9c;
+        color: #000;
+    } */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input:focus{
+    outline: 1px solid #05fa9c;
+}
+input[type="number"],
+input[type="text"]{
+    padding: 4px;
+    border:none;
+    font-size: 14px;
+    font-family: inherit;
+    width:3rem;
+    text-align: center;
+    border:1px solid rgba(0,255,255,0.2);
+    box-shadow: inset 0 0 5px rgba(0,255,255,0.2);
+}
+select{
+    padding: 4px;
+    border:none;
+    font-size: 14px;
+    font-family: inherit;
+}
+.custom-select {
+  position: relative;
+  display: inline-block;
+  max-width:10rem;
+  
+}
+
+.custom-select-display {
+  background: #2a2a2a;
+  color: #05fa9c;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.custom-select-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #1e1e1e;
+  border: 1px solid #05fa9c;
+  border-radius: 6px;
+  display: none;
+  z-index: 10;
+  min-width:10rem;
+}
+.custom-select-options div {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.custom-select-options div:hover {
+    background: #05fa9c;
+    color: #000;
+}
+button {
+  padding: 6px 12px;
+  border: none;
+  background: #ff0080;
+  color: #000;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.1rem;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+button.synthwave {
+  
+  background: linear-gradient(
+    270deg,
+    #ff0080,
+    #7928ca,
+    #2af598,
+    #00ffff,
+    #ff0080
+  );
+  background-size: 600% 600%;
+    animation: synthwaveFlow 2s linear infinite;
+
+}
+
+button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🔥 After click, show synthwave gradient */
+
+
+@keyframes synthwaveFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+.controls-panel{
+  display:flex;
+  width:100%;
+  flex-direction: column;
+  background-color: rgba(0,255,255,0.01);
+  border-bottom:1px solid #09c9c9;
+  box-shadow: 0 0px 100px rgba(204, 0, 255, 0.2);
+   
+}
+.lang-switcher {
+    position:absolute;
+    top:5px;right:5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    
+}
+
+.lang-switcher .custom-select{
+    min-widtH:100px;
+}
+.lang-switcher .custom-select-display{
+   text-align:center;
+}
+
+.controls-grid {
+   display:flex;
+   padding:20px;
+   padding-top:40px;
+    /* flex-wrap: wrap; */
+    flex-direction: row;
+    justify-content: space-between;
+    
+}
+.control-group{
+    display:flex;
+    flex-direction: column;
+    border-left:1px solid rgba(0,0,0,0.1);
+    margin:-1px;
+    padding:5px;
+}
+.control-group:first-child{
+    border-left:none;
+}
+.control-item{
+    display:flex;
+    align-items: center;
+    margin:4px;
+}
+.final-actions {
+   justify-content: space-between;
+}
+
+.canvas-info{
+    /* outline:1px solid red; */
+    display:flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    width:100%;
+    height:65px;
+}
+.info-group{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right:1px solid rgba(255,255,255,0.1);
+    padding: 5px;
+    width:25%;
+    min-width:25%;
+}
+.info-group label{
+    max-width:100px;
+    width:100px;
+    font-size:9px;
+}
+.info-group:last-child{
+    border-right:none;
+    min-width:120px;
+}
+.info-group:first-child{
+    min-width:100px;
+}
+.nav-group input[type="number"]{
+    width:4rem;
+    min-width:4rem;
+    padding:0 4px;
+    background: none;
+}
+.nav-group{
+    display:flex;
+    flex-direction: row;
+    gap:8px;
+    align-items: center;
+}
+.nav-btn{
+    display:inline-block;
+    padding:4px 8px;
+    font-size:12px;
+    cursor: pointer;
+    user-select: none;
+}
+.main-layout{
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap:20px;
+    padding:20px;
+}
+.canvas-area{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding:10px;
+    /* border:1px solid #333; */
+    border-radius:6px;
+    width:70vw;
+    /* background: #2a2a2a; */
+    /* min-width:70vw; */
+}
+canvas#knot_diagram{
+        margin-top:10px;
+
+    border:1px solid #333;
+    background: rgba(0,0,0,0.1);
+    width:100%;
+   max-width:70vw;
+  max-height: 70vh;
+  object-fit: contain;  /* ensures aspect ratio stays */
+
+}
+.steps-sidebar{
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+    max-height: 80vh;
+    overflow-y: auto;
+    max-width:30vw;
+    padding-top:10px;
+}
+/* configure scrollbat */
+.steps-sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+.steps-sidebar::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 4px;
+}
+.steps-sidebar::-webkit-scrollbar-track {
+    background-color: #222;
+}
+
+.step{
+   margin-bottom:5px;
+   width:100%;
+}
+.step:before{
+    content: "- ";
+}
+#error{
+    color:#ff5555;
+    font-weight: bold;
+    margin-top:10px;
+    text-align: center;
+}
+
+h3{
+    margin:0;
+    font-weight: normal;;
+    font-size:11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+@media screen and (prefers-color-scheme: light) {
+    html,body{
+        background: #f0f0f0;
+    color: #333;
+    }
+    input,select {
+    color:rgb(5, 5, 70)
+}
+
+   
+}
